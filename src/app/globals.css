@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 30, 30, 30;
+  --background-rgb: 250, 250, 250;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 250, 250, 250;
+    --background-rgb: 20, 20, 30;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: rgb(var(--background-rgb));
+  font-feature-settings: "ss01", "ss03";
+}
+
+/* Leaflet map container styles */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  border-radius: 0.5rem;
+  z-index: 1;
+}
+
+/* Custom node status classes */
+.node-active {
+  background-color: rgb(34 197 94); /* green-500 */
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.node-inactive {
+  background-color: rgb(239 68 68); /* red-500 */
+}
+
+.node-warning {
+  background-color: rgb(234 179 8); /* yellow-500 */
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Define pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* AYDO-inspired UI components */
+.aydo-container {
+  @apply max-w-6xl mx-auto px-4 sm:px-6;
+}
+
+.aydo-title {
+  @apply text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
+
+.aydo-card {
+  @apply bg-card rounded-2xl shadow-aydo p-6 transition-all hover:shadow-lg;
+}
+
+.aydo-button {
+  @apply bg-primary text-white font-medium px-5 py-3 rounded-lg hover:bg-primary-dark transition-colors;
+}
+
+.aydo-button-secondary {
+  @apply bg-white border border-gray-200 text-gray-700 font-medium px-5 py-3 rounded-lg hover:border-gray-300 transition-colors;
+}
+
+.aydo-stat {
+  @apply flex flex-col p-5 rounded-2xl bg-card shadow-aydo;
+}
+
+.aydo-circle-icon {
+  @apply p-3 rounded-full flex items-center justify-center;
+}
